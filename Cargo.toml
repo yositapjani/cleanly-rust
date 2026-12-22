@@ -3,7 +3,7 @@ name = "cleanly-rust"
 version = "0.1.0"
 edition = "2021"
 description = "Personal Rust rewrite of a CCleaner + WinDirStat style disk cleaner (scan-first, safety-guarded)"
-license = "UNLICENSED"
+license = "MIT"
 
 [profile.release]
 opt-level = 3
