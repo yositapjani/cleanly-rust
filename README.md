@@ -43,3 +43,16 @@ cargo build --release --target x86_64-pc-windows-gnu   # Windows .exe
 - Startup manager + app uninstaller (Windows registry)
 - Recycle Bin emptying, protection status check
 - Parallel walker (rayon) for very large trees
+
+## Signing (SignPath)
+
+Windows builds are signed for free by the SignPath Foundation
+(open-source code signing). The workflow in `.github/workflows/build.yml`
+builds and tests the exe, then submits it to SignPath once these are set in
+repo Settings -> Secrets and variables -> Actions:
+
+- Variables: `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`,
+  `SIGNPATH_POLICY_SLUG`
+- Secret: `SIGNPATH_API_TOKEN`
+
+Until then the workflow still produces the unsigned artifact.
